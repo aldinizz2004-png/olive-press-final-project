@@ -1,0 +1,19 @@
+{
+  "name": "olive-press-final-project",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Olive Oil Press Management System: API, email service, customer app and admin dashboard",
+  "scripts": {
+    "setup": "npm install --prefix task2-customer-app && npm install --prefix task3-admin-dashboard",
+    "dev": "concurrently -k -n email,api,customer,admin -c yellow,green,cyan,magenta \"npm:dev:email\" \"npm:dev:api\" \"npm:dev:customer\" \"npm:dev:admin\"",
+    "dev:email": "cd task1-backend/src/OlivePress.EmailService && dotnet run --launch-profile http",
+    "dev:api": "cd task1-backend/src/OlivePress.Api && dotnet run --launch-profile http",
+    "dev:customer": "npm run dev --prefix task2-customer-app",
+    "dev:admin": "npm run dev --prefix task3-admin-dashboard",
+    "build": "dotnet build task1-backend/OlivePress.sln && npm run build --prefix task2-customer-app && npm run build --prefix task3-admin-dashboard",
+    "test": "dotnet test task1-backend/OlivePress.sln"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
