@@ -1,0 +1,13 @@
+node_modules/
+dist/
+bin/
+obj/
+TestResults/
+*.user
+*.db
+*.db-shm
+*.db-wal
+.env
+.vs/
+.idea/
+.vscode/
